@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form id="formulario">
+        <input type="text" id="titulo" placeholder="Título da tarefa" required>
+        <input type="text" id="descricao" placeholder="Descrição curta">
+        
+        <select id="prioridade" required>
+            <option value="">Selecione a prioridade</option>
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+        </select>
+
+        <input type="date" id="data" required>
+
+        <button type="submit">Salvar Tarefa</button>
+    </form>
+
+    <main class="tudo">
+        <section id="fazer">
+            <h2>A fazer</h2>
+            <div class="divs"></div>
+        </section>
+
+        <section id="progresso">
+            <h2>Em Progresso</h2>
+            <div class="divs"></div>
+        </section>
+
+        <section id="concluido">
+            <h2>Concluido</h2>
+            <div class="divs"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelector("#formulario").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const title = document.querySelector("#titulo").value.trim();
+            const description = document.querySelector("#descricao").value.trim();
+            const priority = document.querySelector("#prioridade").value;
+            const dueDate = document.querySelector("#data").value;
+
+            if (!title || !priority || !dueDate) {
+                alert("Preencha todos os campos obrigatórios!");
+                return;
+            }
+
+            addTask(title, description, priority, dueDate);
+            this.reset();
+        });
+    </script>
+</body>
